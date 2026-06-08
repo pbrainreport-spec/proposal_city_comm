@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude AI 導入提案書 | 株式会社ピーブレイン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F1A3D;
+  --navy-mid: #1E2B5E;
+  --navy-light: #2E4080;
+  --gold: #C9A84C;
+  --gold-light: #E0C068;
+  --gold-pale: #FBF0CA;
+  --white: #FFFFFF;
+  --off-white: #F7F8FC;
+  --text: #1E2B5E;
+  --text-mid: #374B6F;
+  --text-gray: #64748B;
+  --border: #DDE4F0;
+  --green: #16A34A;
+  --red: #DC2626;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(15,26,61,0.96);
+  backdrop-filter: blur(10px);
+  padding: 0.7rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Noto Serif JP', serif;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.nav-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+.hero-glow-r {
+  position: absolute; top: -15%; right: -8%;
+  width: 55%; height: 110%;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.10) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero-glow-l {
+  position: absolute; bottom: -10%; left: -5%;
+  width: 40%; height: 60%;
+  background: radial-gradient(ellipse, rgba(46,64,128,0.45) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 2.5rem 4rem;
+  width: 100%;
+}
+.hero-client-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  color: var(--white);
+  letter-spacing: 0.04em;
+  margin-bottom: 1.2rem;
+  font-weight: 400;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--gold);
+  font-size: 0.78rem;
+  padding: 0.35rem 1rem;
+  border-radius: 2rem;
+  letter-spacing: 0.09em;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; }
+  50% { opacity:0.4; }
+}
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: rgba(201,168,76,0.7);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}
+.hero-title .hl { color: var(--gold); }
+.hero-rule {
+  width: 64px; height: 2px;
+  background: var(--gold);
+  margin: 1.4rem 0;
+  opacity: 0.8;
+}
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+  max-width: 580px;
+}
+.hero-subtitle strong { color: rgba(255,255,255,0.92); font-weight: 600; }
+.hero-meta {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.hero-meta-label { font-size: 0.68rem; color: rgba(255,255,255,0.38); letter-spacing: 0.12em; text-transform: uppercase; }
+.hero-meta-value { font-size: 0.88rem; color: rgba(255,255,255,0.82); }
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.35); font-size: 0.68rem; letter-spacing: 0.12em;
+}
+.scroll-arrow {
+  width: 18px; height: 18px;
+  border-right: 1.5px solid rgba(201,168,76,0.5);
+  border-bottom: 1.5px solid rgba(201,168,76,0.5);
+  transform: rotate(45deg);
+  animation: bounce 1.6s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
+
+/* ── COMMON SECTION ── */
+.section { padding: 5.5rem 2.5rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.sec-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+}
+.sec-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  color: var(--navy-mid);
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+.sec-lead {
+  font-size: 0.93rem;
+  color: var(--text-gray);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  max-width: 680px;
+}
+
+/* fade-in helper */
+.fi {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fi.vis { opacity: 1; transform: translateY(0); }
+.d1{transition-delay:0.08s} .d2{transition-delay:0.17s} .d3{transition-delay:0.26s} .d4{transition-delay:0.35s}
+
+/* ── SECTION 2: 業界課題 ── */
+.challenges { background: var(--off-white); }
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.ch-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 2.2rem 1.8rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 22px rgba(15,26,61,0.055);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.ch-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(15,26,61,0.10); }
+.ch-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.3rem;
+}
+.ch-icon.org { background: #FFF2E6; }
+.ch-icon.blu { background: #EEF3FF; }
+.ch-icon.grn { background: #EFFFF4; }
+.ch-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--text-gray);
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+.ch-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy-mid);
+  margin-bottom: 0.8rem;
+  line-height: 1.45;
+}
+.ch-body { font-size: 0.86rem; color: var(--text-mid); line-height: 1.78; }
+
+/* ── SECTION 3: なぜClaude ── */
+.why { background: var(--navy); }
+.why .sec-title { color: var(--white); }
+.why .sec-lead  { color: rgba(255,255,255,0.55); }
+.why .sec-eyebrow { color: var(--gold); }
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.cmp-card { border-radius: 12px; overflow: hidden; }
+.cmp-card .c-head { padding: 1.2rem 1.1rem; text-align: center; }
+.cmp-card.feat .c-head { background: var(--gold); }
+.cmp-card.oth  .c-head { background: rgba(255,255,255,0.06); }
+.cmp-card.feat { border: 2px solid var(--gold); box-shadow: 0 14px 44px rgba(201,168,76,0.22); transform: translateY(-6px); }
+.c-name { font-family:'Noto Serif JP',serif; font-size:0.98rem; font-weight:700; margin-bottom:0.2rem; }
+.feat .c-name { color: var(--navy); }
+.oth  .c-name { color: rgba(255,255,255,0.88); }
+.c-tag { font-size: 0.65rem; letter-spacing: 0.1em; }
+.feat .c-tag { color: var(--navy-mid); }
+.oth  .c-tag { color: rgba(255,255,255,0.38); }
+.cmp-card .c-body { padding: 1rem 1.1rem; }
+.feat .c-body { background: #FFFFFF; }
+.oth  .c-body { background: rgba(255,255,255,0.09); }
+.cri {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.feat .cri { border-bottom-color: #E8EDF5; }
+.cri:last-child { border-bottom: none; }
+.cri-lbl { font-size: 0.76rem; color: rgba(255,255,255,0.78); }
+.feat .cri-lbl { color: var(--text-mid); }
+.cri-val { font-size: 0.82rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: 4px; }
+.s-best { background: rgba(201,168,76,0.22); color: var(--gold-light); }
+.feat .s-best { background: var(--navy); color: var(--gold); }
+.s-ok   { color: rgba(255,255,255,0.55); }
+.s-weak { color: rgba(255,255,255,0.28); }
+.cmp-note { font-size:0.75rem; color:rgba(255,255,255,0.28); margin-top:1.2rem; }
+
+/* ── SECTION 4: 実績 ── */
+.record { background: var(--white); }
+.rec-split {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 50px rgba(15,26,61,0.13);
+}
+.rec-left {
+  background: var(--navy);
+  padding: 3.5rem 2rem;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center; position: relative;
+}
+.rec-left::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(circle at 35% 50%, rgba(201,168,76,0.11) 0%, transparent 65%);
+}
+.rec-sub-lbl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.4rem; position: relative;
+}
+.rec-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5.5rem; font-weight: 700; line-height: 1;
+  color: var(--gold); position: relative;
+}
+.rec-unit {
+  font-size: 1.05rem; color: rgba(255,255,255,0.72);
+  margin-top: 0.4rem; position: relative;
+}
+.rec-desc { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 1rem; position: relative; }
+.rec-right { background: var(--off-white); padding: 3rem 2.5rem; }
+.rec-right .sec-title { font-size: 1.4rem; margin-bottom: 1.6rem; }
+.feat-list { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
+.feat-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  opacity: 0; transform: translateX(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.feat-item.vis { opacity: 1; transform: translateX(0); }
+.feat-dot {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gold); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+}
+.feat-txt strong { display:block; font-size:0.95rem; color:var(--navy-mid); margin-bottom:0.22rem; }
+.feat-txt span { font-size:0.82rem; color:var(--text-gray); line-height:1.65; }
+
+/* ── SECTION 5: 活用シーン ── */
+.usecases { background: var(--off-white); }
+.tabs { display:flex; gap:0.5rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+.tab-btn {
+  padding: 0.55rem 1.15rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-gray);
+  font-size: 0.83rem;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.tab-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.tab-btn:hover:not(.active) { border-color: var(--navy-light); color: var(--navy); }
+.tab-panel { display:none; animation: tabIn 0.3s ease; }
+.tab-panel.active { display:block; }
+@keyframes tabIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.uc-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.8rem;
+  align-items: start;
+}
+.uc-main {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 2.2rem 2rem;
+  border: 1px solid var(--border);
+}
+.uc-title { font-family:'Noto Serif JP',serif; font-size:1.15rem; font-weight:700; color:var(--navy); margin-bottom:1rem; }
+.uc-desc { font-size:0.88rem; color:var(--text-mid); line-height:1.82; margin-bottom:1rem; }
+.tag-row { display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:1.3rem; }
+.tag {
+  padding: 0.28rem 0.65rem;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 4px;
+  font-size: 0.76rem;
+}
+.uc-benefits { display:flex; flex-direction:column; gap:0.85rem; }
+.ben-card {
+  background: var(--white);
+  border-radius: 11px;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 0.9rem;
+}
+.ben-icon { font-size:1.4rem; line-height:1; flex-shrink:0; }
+.ben-txt strong { display:block; font-size:0.88rem; color:var(--navy-mid); margin-bottom:0.2rem; }
+.ben-txt span { font-size:0.8rem; color:var(--text-gray); line-height:1.6; }
+
+/* ── SECTION 6: vs Others ── */
+.vs-sec { background: var(--white); }
+.vs-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; }
+.vs-card { border-radius: 14px; padding: 2rem; border: 2px solid transparent; }
+.vs-card.bad  { background:#FFF6F6; border-color:#FED7D7; }
+.vs-card.good { background:#FFFBEE; border-color:#F6D860; }
+.vs-head { display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; }
+.vs-head-icon { font-size:1.4rem; }
+.vs-head-title { font-family:'Noto Serif JP',serif; font-size:1rem; font-weight:700; }
+.bad .vs-head-title  { color:#B91C1C; }
+.good .vs-head-title { color:var(--navy); }
+.vs-items { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
+.vs-item { display:flex; align-items:flex-start; gap:0.7rem; font-size:0.87rem; line-height:1.6; }
+.vi-mark { flex-shrink:0; margin-top:2px; font-size:0.95rem; }
+.bad  .vs-item { color:#7F1D1D; }
+.good .vs-item { color:var(--text-mid); }
+
+/* ── SECTION 7: 伴走サポート ── */
+.support { background: var(--navy); }
+.support .sec-title { color:var(--white); }
+.support .sec-lead  { color:rgba(255,255,255,0.55); }
+.support .sec-eyebrow { color:var(--gold); }
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  position: relative;
+}
+.phases::before {
+  content:''; position:absolute;
+  top: 2.4rem; left: calc(16.7% + 0.5rem); right: calc(16.7% + 0.5rem);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(201,168,76,0.35), rgba(201,168,76,0.35));
+  z-index: 0;
+}
+.ph-card {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 14px;
+  padding: 2.2rem 1.6rem;
+  text-align: center;
+  position: relative; z-index: 1;
+  transition: background 0.3s;
+}
+.ph-card:hover { background: rgba(255,255,255,0.08); }
+.ph-num {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.3rem;
+  box-shadow: 0 4px 14px rgba(201,168,76,0.35);
+}
+.ph-period { font-size:0.7rem; color:var(--gold); letter-spacing:0.1em; margin-bottom:0.5rem; }
+.ph-title { font-family:'Noto Serif JP',serif; font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:1.1rem; }
+.ph-list { list-style:none; text-align:left; display:flex; flex-direction:column; gap:0.65rem; }
+.ph-item {
+  font-size:0.82rem; color:rgba(255,255,255,0.62);
+  display:flex; align-items:flex-start; gap:0.5rem; line-height:1.5;
+}
+.ph-item::before { content:'→'; color:var(--gold); flex-shrink:0; }
+
+/* ── CTA ── */
+.cta-sec {
+  background: linear-gradient(140deg, var(--navy-mid), var(--navy));
+  padding: 5.5rem 2.5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-sec::before {
+  content:''; position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:700px; height:700px;
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 68%);
+}
+.cta-eye { font-family:'Cormorant Garamond',serif; font-size:0.82rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; position:relative; }
+.cta-title { font-family:'Noto Serif JP',serif; font-size:clamp(1.8rem,3vw,2.7rem); color:var(--white); margin-bottom:1rem; position:relative; }
+.cta-sub { font-size:0.97rem; color:rgba(255,255,255,0.6); margin-bottom:2.8rem; line-height:1.8; position:relative; }
+.cta-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.28);
+  border-radius: 14px;
+  padding: 2rem 3.5rem;
+  display: inline-flex;
+  gap: 3.5rem;
+  position: relative;
+}
+.cta-detail { display:flex; flex-direction:column; gap:0.3rem; text-align:left; }
+.cta-detail-lbl { font-size:0.68rem; color:var(--gold); letter-spacing:0.14em; text-transform:uppercase; }
+.cta-detail-val { font-size:1rem; color:var(--white); font-weight:500; }
+
+/* ── PRICING ── */
+.pricing { background: var(--off-white); }
+.pricing-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.8rem;
+  align-items: start;
+}
+.pricing-card.main {
+  background: var(--navy);
+  border-radius: 18px;
+  padding: 2.5rem 2.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.pricing-card.main::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -15%;
+  width: 60%; height: 70%;
+  background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+}
+.pricing-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--gold);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 2rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.pricing-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.35rem;
+  position: relative;
+}
+.pricing-unit { font-size: 1.3rem; color: rgba(255,255,255,0.6); }
+.pricing-note {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1.8rem;
+  position: relative;
+}
+.pricing-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.8rem;
+  position: relative;
+}
+.pricing-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.82);
+}
+.pi-check {
+  color: var(--gold);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.pricing-cta-note {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.2rem;
+  position: relative;
+}
+.pricing-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.pricing-side-card {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 1.8rem;
+  border: 1px solid rgba(201,168,76,0.18);
+}
+.pricing-side-card.light {
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+.psc-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.85rem;
+  line-height: 1.5;
+}
+.psc-body {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.8;
+}
+.psc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.psc-list li {
+  font-size: 0.84rem;
+  color: var(--text-mid);
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.5;
+}
+.psc-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.78rem;
+}
+@media(max-width:900px){
+  .pricing-wrap { grid-template-columns: 1fr; }
+}
+
+.pricing-side-card.claude-plan {
+  background: var(--navy);
+  border-color: rgba(201,168,76,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.claude-plan-label {
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.1rem;
+}
+.plan-row {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+.plan-row.recommended {
+  background: rgba(201,168,76,0.1);
+  border-color: rgba(201,168,76,0.3);
+}
+.plan-row-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+.plan-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.plan-badge {
+  font-size: 0.62rem;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.plan-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.plan-per {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+}
+.plan-desc {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+.plan-note {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.7;
+}
+
+/* ── URGENCY ── */
+.urgency { background: var(--navy); }
+.urg-inner { display: flex; flex-direction: column; gap: 3rem; }
+.urg-headline {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+.urg-hl { color: var(--gold); }
+.urg-lead {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.85;
+  max-width: 640px;
+}
+.urg-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.urg-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 2rem 1.75rem;
+  transition: background 0.3s;
+}
+.urg-card:hover { background: rgba(255,255,255,0.07); }
+.urg-card.accent {
+  background: rgba(201,168,76,0.08);
+  border-color: rgba(201,168,76,0.35);
+}
+.urg-card.accent:hover { background: rgba(201,168,76,0.13); }
+.urg-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: rgba(201,168,76,0.3);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.urg-card.accent .urg-card-num { color: rgba(201,168,76,0.6); }
+.urg-card-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+.urg-card.accent .urg-card-title { color: var(--gold-light); }
+.urg-card-body {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.82;
+}
+.urg-card.accent .urg-card-body { color: rgba(255,255,255,0.72); }
+.urg-quote {
+  border-top: 1px solid rgba(201,168,76,0.2);
+  padding-top: 2.5rem;
+  text-align: center;
+  position: relative;
+}
+.urg-quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: rgba(201,168,76,0.25);
+  line-height: 0.5;
+  margin-bottom: 1.5rem;
+}
+.urg-quote-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: rgba(255,255,255,0.85);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+.urg-quote-text strong { color: var(--gold); font-weight: 700; }
+.urg-quote-sub {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.06em;
+}
+@media(max-width:900px){
+  .urg-cards { grid-template-columns: 1fr; }
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 1.4rem 2.5rem;
+  text-align: center;
+}
+.footer-txt { font-size:0.75rem; color:rgba(255,255,255,0.27); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .ch-grid, .cmp-grid { grid-template-columns:1fr 1fr; }
+  .rec-split { grid-template-columns:1fr; }
+  .uc-layout { grid-template-columns:1fr; }
+  .vs-grid { grid-template-columns:1fr; }
+  .phases { grid-template-columns:1fr; }
+  .phases::before { display:none; }
+  .cta-box { flex-direction:column; gap:1.5rem; padding:1.5rem 2rem; }
+}
+@media(max-width:600px){
+  .ch-grid, .cmp-grid { grid-template-columns:1fr; }
+  .nav-label { display:none; }
+  .cmp-card.feat { transform:none; }
+}
+@media print {
+  .nav,.scroll-hint{display:none}
+  .section{padding:2rem 1rem;break-inside:avoid}
+  .fi,.ch-card,.cmp-card,.feat-item,.ph-card{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">P-Brain × Claude AI</div>
+  <div class="nav-label">株式会社シティーコミュニケーションズ 様　導入提案書　2026年6月</div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-r"></div>
+  <div class="hero-glow-l"></div>
+  <div class="hero-content">
+    <div class="hero-client-label">株式会社シティーコミュニケーションズ 様　ご提案資料</div>
+    <div class="hero-badge">株式会社ピーブレイン　提案書</div>
+    <div class="hero-eyebrow">AI Implementation Proposal</div>
+    <h1 class="hero-title">
+      <span class="hl">Claude AI</span> ×<br>
+      パチンコ業界　完全内製化 DX支援
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-subtitle">
+      補助金セミナーでも、動画視聴でも、<br>
+      ありきたりなAI講座でもない。<br>
+      現場に寄り添い、貴社スタッフが<strong>「自走できる」</strong>まで伴走する<br>
+      パチンコ業界特化のリアルなAI内製化支援。
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">提案先</div>
+        <div class="hero-meta-value">株式会社シティーコミュニケーションズ 様</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">提案元</div>
+        <div class="hero-meta-value">株式会社ピーブレイン</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">提案日</div>
+        <div class="hero-meta-value">2026年6月</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ 業界課題 ══ -->
+<section class="section challenges">
+  <div class="container">
+    <div class="sec-eyebrow">Current Challenges</div>
+    <h2 class="sec-title">パチンコホール経営が直面する　3つの課題</h2>
+    <p class="sec-lead">アナログ管理のままでは、競合との差は広がるばかり。データを活かした経営判断が今、求められています。</p>
+    <div class="ch-grid">
+      <div class="ch-card fi d1">
+        <div class="ch-icon org">🎰</div>
+        <div class="ch-num">Challenge 01</div>
+        <h3 class="ch-title">スマスロ・スマパチへの<br>急速な機種転換</h3>
+        <p class="ch-body">入れ替えサイクルが加速し、「どの機種を入れてどれを撤去するか」の判断が収益を大きく左右する。感覚頼りの選定では機会損失が生まれやすい。</p>
+      </div>
+      <div class="ch-card fi d2">
+        <div class="ch-icon blu">📊</div>
+        <div class="ch-num">Challenge 02</div>
+        <h3 class="ch-title">レート別リソース分配の<br>最適化が難しい</h3>
+        <p class="ch-body">4円パチンコ・20円スロット・低貸玉P・低貸玉Sの最適な構成比は店舗ごとに異なる。データ分析なしに最適解を導くのは困難で、収益機会のロスが続く。</p>
+      </div>
+      <div class="ch-card fi d3">
+        <div class="ch-icon grn">🗂️</div>
+        <div class="ch-num">Challenge 03</div>
+        <h3 class="ch-title">データ活用・分析の<br>アナログ依存</h3>
+        <p class="ch-body">Excel・手集計に頼った管理では問題店舗・問題レートの特定が遅れ、損失発見が後手に回る。日報・レポート作成に費やす時間が本来業務を圧迫している。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ なぜClaude ══ -->
+<section class="section why">
+  <div class="container">
+    <div class="sec-eyebrow">Why Claude</div>
+    <h2 class="sec-title" style="color:var(--white)">なぜ今、「Claude」なのか？</h2>
+    <p class="sec-lead" style="color:rgba(255,255,255,0.55)">ChatGPT・Gemini・Copilotなど多くのAIが存在する中、パチンコ業界の内製化DXに最も適しているのがClaudeです。</p>
+    <div class="cmp-grid">
+      <div class="cmp-card feat fi d1">
+        <div class="c-head">
+          <div class="c-name">Claude</div>
+          <div class="c-tag">✦ P-Brain 推奨</div>
+        </div>
+        <div class="c-body">
+          <div class="cri"><span class="cri-lbl">長文・複雑データ処理</span><span class="cri-val s-best">◎ 最高水準</span></div>
+          <div class="cri"><span class="cri-lbl">日本語精度・自然さ</span><span class="cri-val s-best">◎ 高精度</span></div>
+          <div class="cri"><span class="cri-lbl">プロンプト設計の自由度</span><span class="cri-val s-best">◎ 抜群</span></div>
+          <div class="cri"><span class="cri-lbl">セキュリティ・機密管理</span><span class="cri-val s-best">◎ API分離</span></div>
+          <div class="cri"><span class="cri-lbl">業務特化の内製化</span><span class="cri-val s-best">◎ 最適</span></div>
+        </div>
+      </div>
+      <div class="cmp-card oth fi d2">
+        <div class="c-head">
+          <div class="c-name">ChatGPT</div>
+          <div class="c-tag">OpenAI</div>
+        </div>
+        <div class="c-body">
+          <div class="cri"><span class="cri-lbl">長文・複雑データ処理</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">日本語精度・自然さ</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">プロンプト設計の自由度</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">セキュリティ・機密管理</span><span class="cri-val s-weak">△</span></div>
+          <div class="cri"><span class="cri-lbl">業務特化の内製化</span><span class="cri-val s-weak">△</span></div>
+        </div>
+      </div>
+      <div class="cmp-card oth fi d3">
+        <div class="c-head">
+          <div class="c-name">Gemini</div>
+          <div class="c-tag">Google</div>
+        </div>
+        <div class="c-body">
+          <div class="cri"><span class="cri-lbl">長文・複雑データ処理</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">日本語精度・自然さ</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">プロンプト設計の自由度</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">セキュリティ・機密管理</span><span class="cri-val s-weak">△</span></div>
+          <div class="cri"><span class="cri-lbl">業務特化の内製化</span><span class="cri-val s-weak">△</span></div>
+        </div>
+      </div>
+      <div class="cmp-card oth fi d4">
+        <div class="c-head">
+          <div class="c-name">Copilot</div>
+          <div class="c-tag">Microsoft</div>
+        </div>
+        <div class="c-body">
+          <div class="cri"><span class="cri-lbl">長文・複雑データ処理</span><span class="cri-val s-weak">△</span></div>
+          <div class="cri"><span class="cri-lbl">日本語精度・自然さ</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">プロンプト設計の自由度</span><span class="cri-val s-weak">△</span></div>
+          <div class="cri"><span class="cri-lbl">セキュリティ・機密管理</span><span class="cri-val s-ok">○</span></div>
+          <div class="cri"><span class="cri-lbl">業務特化の内製化</span><span class="cri-val s-weak">△</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="cmp-note">◎=特に優秀　○=標準的　△=一部制限あり　※ピーブレイン独自評価基準による</p>
+  </div>
+</section>
+
+<!-- ══ 実績 ══ -->
+<section class="section record">
+  <div class="container">
+    <div class="sec-eyebrow">Track Record</div>
+    <h2 class="sec-title">パチンコ業界に特化した<br>圧倒的な実績とノウハウ</h2>
+    <div class="rec-split fi">
+      <div class="rec-left">
+        <div class="rec-sub-lbl">全国契約</div>
+        <div class="rec-num" id="counter">900</div>
+        <div class="rec-unit">ホール以上</div>
+        <div class="rec-desc">クラウド型分析システム P-Brain 導入実績</div>
+      </div>
+      <div class="rec-right">
+        <h3 class="sec-title" style="font-size:1.35rem;margin-bottom:1.5rem;">なぜピーブレインが<br>Claude活用支援を行うのか</h3>
+        <ul class="feat-list">
+          <li class="feat-item d1">
+            <div class="feat-dot">1</div>
+            <div class="feat-txt">
+              <strong>業界トップクラスのデータ基盤</strong>
+              <span>台粗利・玉利・打込など現場KPIを毎日蓄積。このP-BrainデータとClaudeを組み合わせることで高精度な営業分析・意思決定支援が可能。</span>
+            </div>
+          </li>
+          <li class="feat-item d2">
+            <div class="feat-dot">2</div>
+            <div class="feat-txt">
+              <strong>「使える」プロンプト設計ノウハウの蓄積</strong>
+              <span>900ホールの現場課題と向き合ってきた経験から、パチンコ業務に特化した実用的なClaude活用ノウハウを保有。汎用AI研修とは次元が違う。</span>
+            </div>
+          </li>
+          <li class="feat-item d3">
+            <div class="feat-dot">3</div>
+            <div class="feat-txt">
+              <strong>業界用語・商習慣を熟知したサポート</strong>
+              <span>スマスロ/スマパチ・AT/BT・台粗利/玉利……業界特有の概念を完全に理解した担当者が、現場業務に直結した支援を届けます。</span>
+            </div>
+          </li>
+          <li class="feat-item d4">
+            <div class="feat-dot">4</div>
+            <div class="feat-txt">
+              <strong>P-Brain × Claude のシナジー</strong>
+              <span>P-Brainの週次・月次データとClaudeの自然言語処理を組み合わせ、日報・レポート・意思決定支援の完全自動化が実現可能。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 活用シーン ══ -->
+<section class="section usecases">
+  <div class="container">
+    <div class="sec-eyebrow">Use Cases</div>
+    <h2 class="sec-title">Claude導入で変わる<br>パチンコホールの現場業務</h2>
+    <p class="sec-lead">P-BrainのデータとClaudeを組み合わせ、これまでアナログで行っていた業務を一気にDX化します。</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">① 営業分析・レート最適化</button>
+      <button class="tab-btn" onclick="switchTab(1)">② 新台導入・撤去機選定</button>
+      <button class="tab-btn" onclick="switchTab(2)">③ 日報・レポート自動化</button>
+      <button class="tab-btn" onclick="switchTab(3)">④ その他アナログ業務DX</button>
+    </div>
+
+    <!-- Tab 0 -->
+    <div class="tab-panel active">
+      <div class="uc-layout">
+        <div class="uc-main">
+          <h3 class="uc-title">問題店舗・問題レートを即座に特定</h3>
+          <p class="uc-desc">P-Brainの営業データ（台粗利・玉利・打込・台数シェア）をClaudeに投入するだけで、<strong>問題店舗の自動特定・問題レートの検出・最適なレート構成比の提案</strong>まで一気に実行します。</p>
+          <p class="uc-desc">4円パチンコ何%・20円スロット何%・低貸玉パチンコ何%・低貸玉スロット何%——収益最大化のための最適な比率をAIが算出し、経営判断をサポートします。</p>
+          <div class="tag-row">
+            <span class="tag">問題店舗自動検出</span>
+            <span class="tag">レート別粗利分析</span>
+            <span class="tag">最適構成比算出</span>
+            <span class="tag">比較・ランキング</span>
+            <span class="tag">改善提案自動生成</span>
+          </div>
+        </div>
+        <div class="uc-benefits">
+          <div class="ben-card"><div class="ben-icon">🎯</div><div class="ben-txt"><strong>問題の「見える化」が即時</strong><span>感覚頼りの会議がデータドリブンな意思決定に変わる</span></div></div>
+          <div class="ben-card"><div class="ben-icon">💹</div><div class="ben-txt"><strong>レート間の最適台数配分</strong><span>4円P・20S・低貸玉の比率を店舗特性に合わせてAIが提案</span></div></div>
+          <div class="ben-card"><div class="ben-icon">⚡</div><div class="ben-txt"><strong>分析時間を大幅削減</strong><span>データ整理・集計・レポート作成をClaudeが自動処理</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 1 -->
+    <div class="tab-panel">
+      <div class="uc-layout">
+        <div class="uc-main">
+          <h3 class="uc-title">新台導入 × 撤去機種の自動選定</h3>
+          <p class="uc-desc">機種の<strong>台粗利・稼働率・経過週数・市場シェア</strong>をP-Brainデータから取得し、Claudeが撤去候補リストを自動生成。新台の導入優先度スコアリングも同時に実施します。</p>
+          <p class="uc-desc">スマスロ・スマパチへの転換期において、入れ替えの意思決定スピードを大幅に向上。投資対効果の高い機種選定を継続的に実現します。</p>
+          <div class="tag-row">
+            <span class="tag">撤去候補自動リスト</span>
+            <span class="tag">機種スコアリング</span>
+            <span class="tag">投資対効果算出</span>
+            <span class="tag">入れ替え計画立案</span>
+            <span class="tag">スマスロ転換シミュ</span>
+          </div>
+        </div>
+        <div class="uc-benefits">
+          <div class="ben-card"><div class="ben-icon">🔄</div><div class="ben-txt"><strong>入れ替え意思決定が数分に</strong><span>データに基づく撤去機種の自動選定で判断コストを激減</span></div></div>
+          <div class="ben-card"><div class="ben-icon">📈</div><div class="ben-txt"><strong>導入効果の事前予測</strong><span>過去の類似機種データからROIを予測して投資判断をサポート</span></div></div>
+          <div class="ben-card"><div class="ben-icon">🗓️</div><div class="ben-txt"><strong>入れ替えスケジュール最適化</strong><span>複数店舗の入れ替え日程をAIが最適化して提案</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2 -->
+    <div class="tab-panel">
+      <div class="uc-layout">
+        <div class="uc-main">
+          <h3 class="uc-title">日報・週報・分析レポートの完全自動化</h3>
+          <p class="uc-desc">P-Brainの営業データをそのままClaudeに貼り付けるだけで、<strong>経営者・店長向けの日報・週次レポート・月次分析レポート</strong>を自然な日本語で自動生成します。</p>
+          <p class="uc-desc">レポートは「良い点」「問題点」「改善提案」の3点セットで出力。毎日の報告書作成に費やしていた時間を本来業務に充てられます。</p>
+          <div class="tag-row">
+            <span class="tag">日報自動生成</span>
+            <span class="tag">週次レポート</span>
+            <span class="tag">月次分析</span>
+            <span class="tag">問題点抽出</span>
+            <span class="tag">改善提案生成</span>
+          </div>
+        </div>
+        <div class="uc-benefits">
+          <div class="ben-card"><div class="ben-icon">⏱️</div><div class="ben-txt"><strong>レポート作成時間をゼロへ</strong><span>毎日30〜60分かかっていた集計・文書化がClaudeで自動化</span></div></div>
+          <div class="ben-card"><div class="ben-icon">📝</div><div class="ben-txt"><strong>品質の均一化</strong><span>担当者によるレポート品質のばらつきをなくし標準化を実現</span></div></div>
+          <div class="ben-card"><div class="ben-icon">🧠</div><div class="ben-txt"><strong>洞察の自動抽出</strong><span>見落としがちな異常値・トレンド変化をAIが自動検出</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3 -->
+    <div class="tab-panel">
+      <div class="uc-layout">
+        <div class="uc-main">
+          <h3 class="uc-title">あらゆるアナログ管理をClaudeでDX化</h3>
+          <p class="uc-desc">パチンコホールには、まだまだアナログな業務が残っています。これらすべてをClaudeで<strong>内製化・自動化</strong>することが可能です。</p>
+          <p class="uc-desc">外部業者に依頼せず、貴社スタッフが自分でAIを活用できる体制を構築。継続的なコスト削減と業務効率化を実現します。</p>
+          <div class="tag-row">
+            <span class="tag">社内マニュアル作成</span>
+            <span class="tag">取引先メール文書化</span>
+            <span class="tag">シフト管理補助</span>
+            <span class="tag">クレーム対応文書</span>
+            <span class="tag">議事録・要約</span>
+            <span class="tag">新人教育コンテンツ</span>
+          </div>
+        </div>
+        <div class="uc-benefits">
+          <div class="ben-card"><div class="ben-icon">📋</div><div class="ben-txt"><strong>社内マニュアルの整備・更新</strong><span>口頭伝達に頼っていた業務ノウハウをClaudeでドキュメント化</span></div></div>
+          <div class="ben-card"><div class="ben-icon">✉️</div><div class="ben-txt"><strong>取引先・行政向け文書作成</strong><span>メーカー・ディストリビューター・行政との文書をAIが下書き</span></div></div>
+          <div class="ben-card"><div class="ben-icon">🎓</div><div class="ben-txt"><strong>新人教育・研修コンテンツ</strong><span>業界知識・接客マニュアル・FAQ集をClaudeで効率的に作成</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ よくあるコンサルとの違い ══ -->
+<section class="section vs-sec">
+  <div class="container">
+    <div class="sec-eyebrow">Our Difference</div>
+    <h2 class="sec-title">「よくあるAIコンサル」との<br>根本的な違い</h2>
+    <p class="sec-lead">補助金を利用したAIセミナーや動画視聴——そういった薄っぺらな支援とは、目的も手法も全く異なります。</p>
+    <div class="vs-grid">
+      <div class="vs-card bad fi d1">
+        <div class="vs-head">
+          <div class="vs-head-icon">✗</div>
+          <h3 class="vs-head-title">よくある「AIコンサル・AIセミナー」</h3>
+        </div>
+        <ul class="vs-items">
+          <li class="vs-item"><span class="vi-mark">✗</span><span>補助金活用のAIセミナー・勉強会で完結</span></li>
+          <li class="vs-item"><span class="vi-mark">✗</span><span>動画視聴・ツール紹介で「AI導入完了」と称する</span></li>
+          <li class="vs-item"><span class="vi-mark">✗</span><span>自社業務への具体的な落とし込みがない</span></li>
+          <li class="vs-item"><span class="vi-mark">✗</span><span>パチンコ業界の専門知識がなく的外れな提案</span></li>
+          <li class="vs-item"><span class="vi-mark">✗</span><span>「あとは自分でやってください」で終了</span></li>
+          <li class="vs-item"><span class="vi-mark">✗</span><span>継続的なコンサル依存が続き費用が膨らむ</span></li>
+        </ul>
+      </div>
+      <div class="vs-card good fi d2">
+        <div class="vs-head">
+          <div class="vs-head-icon">✦</div>
+          <h3 class="vs-head-title">ピーブレインの伴走型支援</h3>
+        </div>
+        <ul class="vs-items">
+          <li class="vs-item"><span class="vi-mark">✓</span><span>貴社の実業務に直結したClaude活用設計を構築</span></li>
+          <li class="vs-item"><span class="vi-mark">✓</span><span>現場スタッフが「自分で使えるまで」徹底的に伴走</span></li>
+          <li class="vs-item"><span class="vi-mark">✓</span><span>パチンコ業界900ホールのノウハウを直接活用</span></li>
+          <li class="vs-item"><span class="vi-mark">✓</span><span>P-Brainデータ × Claude の最強コンビを最大活用</span></li>
+          <li class="vs-item"><span class="vi-mark">✓</span><span>「自走」を最終ゴールとした健全なサービス設計</span></li>
+          <li class="vs-item"><span class="vi-mark">✓</span><span>依存させない——自社内製化こそが真のDX成功</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 伴走サポート ══ -->
+<section class="section support">
+  <div class="container">
+    <div class="sec-eyebrow">Support Structure</div>
+    <h2 class="sec-title" style="color:var(--white)">「自走」までをサポートする<br>3フェーズ伴走体制</h2>
+    <p class="sec-lead" style="color:rgba(255,255,255,0.55);margin-bottom:3rem;">単なる導入支援ではありません。貴社スタッフが独力でClaudeを活用できる状態——「自走」を実現するまで伴走します。</p>
+    <div class="phases">
+      <div class="ph-card fi d1">
+        <div class="ph-num">1</div>
+        <div class="ph-period">Month 1〜2</div>
+        <h3 class="ph-title">現状把握・課題設計</h3>
+        <ul class="ph-list">
+          <li class="ph-item">現場業務のヒアリング・棚卸し</li>
+          <li class="ph-item">P-Brainデータ活用状況の確認</li>
+          <li class="ph-item">Claude導入効果の優先課題特定</li>
+          <li class="ph-item">活用ロードマップの策定</li>
+        </ul>
+      </div>
+      <div class="ph-card fi d2">
+        <div class="ph-num">2</div>
+        <div class="ph-period">Month 3〜4</div>
+        <h3 class="ph-title">Claude導入・業務設計</h3>
+        <ul class="ph-list">
+          <li class="ph-item">業務特化プロンプト設計・構築</li>
+          <li class="ph-item">担当スタッフへのハンズオン研修</li>
+          <li class="ph-item">日報・レポート自動化の実装</li>
+          <li class="ph-item">運用フローの標準化・文書化</li>
+        </ul>
+      </div>
+      <div class="ph-card fi d3">
+        <div class="ph-num">3</div>
+        <div class="ph-period">Month 5〜6+</div>
+        <h3 class="ph-title">内製化・自走サポート</h3>
+        <ul class="ph-list">
+          <li class="ph-item">活用範囲の拡張・改善支援</li>
+          <li class="ph-item">新たな業務課題へのClaude適用</li>
+          <li class="ph-item">社内「Claude活用担当者」の育成</li>
+          <li class="ph-item">完全自走への移行・定着確認</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 料金イメージ ══ -->
+<section class="section pricing">
+  <div class="container">
+    <div class="sec-eyebrow">Pricing</div>
+    <h2 class="sec-title">まずは1回、<br>気軽にご依頼ください</h2>
+    <p class="sec-lead">大掛かりな契約は不要です。「どんなものか見てみたい」から始められます。</p>
+
+    <div class="pricing-wrap fi">
+      <div class="pricing-card main">
+        <div class="pricing-badge">1訪問から対応　／　目安 約2時間</div>
+        <div class="pricing-price">¥30,000<span class="pricing-unit"> 〜 / 回</span></div>
+        <div class="pricing-note">別途交通費実費</div>
+        <ul class="pricing-items">
+          <li class="pricing-item">
+            <span class="pi-check">✓</span>
+            <span>Claude Codeのセットアップ</span>
+          </li>
+          <li class="pricing-item">
+            <span class="pi-check">✓</span>
+            <span>基本的な利用コーチング</span>
+          </li>
+          <li class="pricing-item">
+            <span class="pi-check">✓</span>
+            <span>業務別プロンプト設計のアドバイス</span>
+          </li>
+          <li class="pricing-item">
+            <span class="pi-check">✓</span>
+            <span>ご質問・ご相談への対応</span>
+          </li>
+        </ul>
+        <p class="pricing-cta-note">「セットアップだけ」「使い方を教えてほしいだけ」でも大丈夫です。</p>
+      </div>
+      <div class="pricing-side">
+        <div class="pricing-side-card">
+          <h4 class="psc-title">本格的な伴走支援も<br>ご相談ください</h4>
+          <p class="psc-body">複数回の訪問による継続支援、社内フロー設計、スタッフ研修など、貴社の状況に合わせてプランをご提案します。まずはお気軽にお声がけください。</p>
+        </div>
+        <div class="pricing-side-card claude-plan">
+          <div class="claude-plan-label">Claude 契約について</div>
+          <p class="psc-body" style="margin-bottom:1rem;">別途、Anthropic社との直接契約が必要です。支援開始前にご準備いただきます。</p>
+          <div class="plan-row recommended">
+            <div class="plan-row-head">
+              <span class="plan-name">Team Premium</span>
+              <span class="plan-badge">推奨</span>
+            </div>
+            <div class="plan-price">$125<span class="plan-per"> / シート / 月</span></div>
+            <div class="plan-desc">主に利用するアカウントに。Claude Code・高使用量枠を含む。</div>
+          </div>
+          <div class="plan-row">
+            <div class="plan-row-head">
+              <span class="plan-name">Team Standard</span>
+            </div>
+            <div class="plan-price">$25<span class="plan-per"> / シート / 月</span></div>
+            <div class="plan-desc">閲覧・補助的な利用のメンバーに。最低5シートから。</div>
+          </div>
+          <p class="plan-note">※ 最低5シート〜。Standard / Premium の混在可。<br>※ 参考レート：$1 ≈ 159円</p>
+        </div>
+        <div class="pricing-side-card light">
+          <h4 class="psc-title" style="color:var(--navy-mid)">こんな方にぴったり</h4>
+          <ul class="psc-list">
+            <li>「AIって実際どう使うの？」から知りたい</li>
+            <li>まず1回体験してから検討したい</li>
+            <li>特定の業務だけ効率化したい</li>
+            <li>スタッフに使い方を覚えさせたい</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 先行者利益・複利 ══ -->
+<section class="section urgency">
+  <div class="container">
+    <div class="urg-inner">
+      <div class="urg-top fi">
+        <div class="sec-eyebrow" style="color:var(--gold)">The Cost of Waiting</div>
+        <h2 class="urg-headline">今日が、<span class="urg-hl">一番早い日。</span></h2>
+        <p class="urg-lead">
+          AI活用の格差は、今この瞬間も静かに広がっています。<br>
+          「様子を見る」という選択は、実はコストがかかる選択です。
+        </p>
+      </div>
+
+      <div class="urg-cards fi d1">
+        <div class="urg-card">
+          <div class="urg-card-num">01</div>
+          <h3 class="urg-card-title">先行者利益は、<br>業界を問わない</h3>
+          <p class="urg-card-body">小売・飲食・不動産・医療・製造——あらゆる業界で、AI活用を早期に始めた企業が圧倒的なアドバンテージを築いています。パチンコ業界も例外ではありません。1年後に「あの時始めていれば」と思う前に、今動いた企業がその1年分の差を享受しています。</p>
+        </div>
+        <div class="urg-card accent">
+          <div class="urg-card-num">02</div>
+          <h3 class="urg-card-title">Claude活用は<br>「複利」で資産になる</h3>
+          <p class="urg-card-body">Claude活用のノウハウ——プロンプト設計・業務フロー・データとの連携——は積み上がるほど精度と速度が増します。使えば使うほど「自社専用のAI資産」が育ち、後から始めた競合では追いつけない差に変わります。これは時間だけが生む優位性です。</p>
+        </div>
+        <div class="urg-card">
+          <div class="urg-card-num">03</div>
+          <h3 class="urg-card-title">「様子見」が<br>最大のリスク</h3>
+          <p class="urg-card-body">AIを使わないことで生じるコストは見えにくいため、軽視されがちです。しかし競合がレポート自動化・機種選定・分析を毎日AIで最適化している中で、アナログのままでいることは、実質的に毎日差をつけられているのと同じです。</p>
+        </div>
+      </div>
+
+      <div class="urg-quote fi d2">
+        <div class="urg-quote-mark">"</div>
+        <p class="urg-quote-text">ChatGPTが登場した2022年末、<br>「まだ早い」と言った人と「今だ」と動いた人の差は、<br>今や埋めようのない<strong>実務格差</strong>になっています。</p>
+        <p class="urg-quote-sub">— これはすべての業界で起きていること</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-sec">
+  <div class="cta-eye">Next Step</div>
+  <h2 class="cta-title">貴社の経営データを、最強の武器に。</h2>
+  <p class="cta-sub">
+    P-Brain × Claudeで、パチンコホール経営のDXを共に推進しましょう。<br>
+    まずはお気軽にご相談ください。
+  </p>
+  <div class="cta-box">
+    <div class="cta-detail">
+      <div class="cta-detail-lbl">提案元</div>
+      <div class="cta-detail-val">株式会社ピーブレイン</div>
+    </div>
+    <div class="cta-detail">
+      <div class="cta-detail-lbl">サービス</div>
+      <div class="cta-detail-val">Claude 導入支援・伴走サポート</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-txt">© 2026 株式会社ピーブレイン　｜　本資料は株式会社シティーコミュニケーションズ様向けの提案書です。無断転用・転載を禁じます。</p>
+</footer>
+
+<script>
+// ── Tab switching ──
+function switchTab(i) {
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+}
+
+// ── Scroll animations ──
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+},{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.fi, .ch-card, .cmp-card, .feat-item, .ph-card, .vs-card').forEach(el=>{
+  io.observe(el);
+});
+
+// ── Counter animation ──
+function animCount(el, target, dur=1800) {
+  let start = null;
+  function step(ts) {
+    if(!start) start=ts;
+    const prog = Math.min((ts-start)/dur,1);
+    const ease = 1-Math.pow(1-prog,3);
+    el.textContent = Math.floor(ease*target)+'+';
+    if(prog<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const cEl = document.getElementById('counter');
+const cObs = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){ animCount(cEl,900); cObs.disconnect(); }
+},{threshold:0.5});
+cObs.observe(cEl);
+</script>
+</body>
+</html>
